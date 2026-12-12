@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
 from JobPortal.forms import *
 from JobPortal.models import *
 from django.contrib import messages
@@ -57,7 +58,14 @@ def login_view(request):
     return render(request, 'master/base-form.html', context)
 
 
-
+@login_required
 def dashboard_view(request):
 
     return render(request, 'dashboard.html')
+
+@login_required
+def logout_view(request):
+    
+    logout(request)
+    
+    return redirect('login_view')
