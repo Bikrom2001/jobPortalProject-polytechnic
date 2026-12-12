@@ -1,1 +1,6 @@
 // Install django and pillow package 
+
+
+// py manage.py makemigrations JobPortal
+// py manage.py migrate
+// py manage.py createsuperuser
