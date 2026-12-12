@@ -4,3 +4,5 @@
 // py manage.py makemigrations JobPortal
 // py manage.py migrate
 // py manage.py createsuperuser
+
+// Create a files this == "master" folder inside "base-form.html, nav.html, base.html, messages.html"
