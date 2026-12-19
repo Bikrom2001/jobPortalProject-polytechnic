@@ -1,7 +1,21 @@
 {% extends 'master/base.html' %}
 
 {% block content %}
- <h3>profile info</h3>
+ <h3>Profile Info</h3>
 
+  <p>
+        Name: {{request.user.display_name}}
+  </p>
+  <p>
+        Email: {{request.user.email}}
+    </p>
+    <p>
+        User Types:{{request.user.user_type}}
+    </p>
+
+
+
+
+ <a href="{% url 'update_profile_view' %}" class="btn btn-primary">Update Profile</a>
 
 {% endblock content %}
