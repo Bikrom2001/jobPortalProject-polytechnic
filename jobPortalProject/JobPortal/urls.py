@@ -13,4 +13,8 @@ path('', dashboard_view, name='dashboard_view'),
 path('profile-view/', profile_view, name='profile_view'),
 path('update-profile-view/', update_profile_view, name='update_profile_view'),
 
+
+path('browse-job/',browse_job_view, name='browse_job_view'),
+path('post-job/',post_job_view,name='post_job_view'),
+
 ]
