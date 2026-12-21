@@ -64,10 +64,15 @@
 
         <a
           href="{% url 'delete_job_view' job.id %}"
-          class="btn btn-outline-danger rounded-pill px-4 w-100"
+          class="btn btn-outline-danger rounded-pill px-4 mb-2 w-100"
         >
           <i class="bi bi-trash"></i>
           Delete
+        </a>
+         <a href=""
+        class="btn btn-success rounded-pill px-4 mb-2 w-100">
+            <i class="bi bi-send-check"></i>
+           Candidate List
         </a>
         {% endif %}
 
@@ -76,13 +81,13 @@
           View Details
         </a>
 
-        <a
-          href="{% url 'apply_job_view' job.id %}"
-          class="btn btn-success rounded-pill px-4 mb-2 w-100"
-        >
-          <i class="bi bi-send-check"></i>
-          Apply Now
+        {% if request.user.user_type != 'Recruiter' %}
+               <a href="{% url 'apply_job_view' job.id %}"
+        class="btn btn-success rounded-pill px-4 mb-2 w-100">
+            <i class="bi bi-send-check"></i>
+            Apply Now
         </a>
+        {% endif %}
 
        
       </div>
