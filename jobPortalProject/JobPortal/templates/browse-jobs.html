@@ -1,9 +1,11 @@
 {% extends 'master/base.html' %} {% block content %}
 <h3>All Jobs</h3>
 
+{% if request.user.user_type == 'Recruiter' %}
+
 <a href="{% url 'post_job_view' %}" class="btn btn-success">Post Jobs</a>
 
-{% for job in job_data %}
+{% endif %} {% for job in job_data %}
 <div class="card border-0 shadow-sm rounded-4 mb-4 job-card">
   <div class="card-body p-4">
     <div class="row align-items-center">
@@ -50,15 +52,39 @@
 
       <!-- Edit & Delete Buttons -->
       <div class="col-lg-3 col-md-3 mt-3 mt-md-0">
-        <a href="{% url 'update_job_view' job.id %}" class="btn btn-warning rounded-pill px-4 mb-2 w-100">
+        {% if request.user.user_type == 'Recruiter' %}
+
+        <a
+          href="{% url 'update_job_view' job.id %}"
+          class="btn btn-warning rounded-pill px-4 mb-2 w-100"
+        >
           <i class="bi bi-pencil-square"></i>
           Edit
         </a>
 
-        <a href="{% url 'delete_job_view' job.id %}" class="btn btn-outline-danger rounded-pill px-4 w-100">
+        <a
+          href="{% url 'delete_job_view' job.id %}"
+          class="btn btn-outline-danger rounded-pill px-4 w-100"
+        >
           <i class="bi bi-trash"></i>
           Delete
         </a>
+        {% endif %}
+
+        <a href="" class="btn btn-outline-primary rounded-pill px-4 mb-2 w-100">
+          <i class="bi bi-eye"></i>
+          View Details
+        </a>
+
+        <a
+          href="#"
+          class="btn btn-success rounded-pill px-4 mb-2 w-100"
+        >
+          <i class="bi bi-send-check"></i>
+          Apply Now
+        </a>
+
+       
       </div>
     </div>
   </div>
