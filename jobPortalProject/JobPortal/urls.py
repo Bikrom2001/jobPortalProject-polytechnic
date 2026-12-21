@@ -17,5 +17,6 @@ path('update-profile-view/', update_profile_view, name='update_profile_view'),
 path('browse-job/',browse_job_view, name='browse_job_view'),
 path('post-job/',post_job_view,name='post_job_view'),
 path('update-job/<str:id>/',update_job_view,name='update_job_view'),
+path('delete-job/<str:id>/',delete_job_view,name='delete_job_view'),
 
 ]
