@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.db.models import Q
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
@@ -129,11 +130,25 @@ def browse_job_view(request):
 
 
     current_user = request.user
-    if  not current_user:
-        if current_user.user_type == 'Recruiter':
-            job_data = JobPostModel.objects.filter(posted_by = current_user.recruiter_profile)
+    search_query = request.GET.get('search_query')
+    job_data = JobPostModel.objects.all()
+
+    if  current_user.is_authenticated:
+        if  current_user.user_type == 'Recruiter':
+            try:
+                job_data = JobPostModel.objects.filter(posted_by = current_user.recruiter_profile)
+            except:
+                messages.error(request, 'Please, Update your profile first.')
+                return redirect('update_profile_view')
         
     job_data = JobPostModel.objects.all()
+
+    if search_query:
+        job_data = JobPostModel.objects.filter(
+            Q(title__icontains = search_query) |
+            Q(category__name__icontains = search_query) |
+            Q(posted_by__company_name__icontains = search_query)
+        )
 
     context = {
         'job_data': job_data

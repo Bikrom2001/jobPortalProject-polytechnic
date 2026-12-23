@@ -5,7 +5,18 @@
 
 <a href="{% url 'post_job_view' %}" class="btn btn-success">Post Jobs</a>
 
-{% endif %} {% for job in job_data %}
+{% endif %} 
+
+{% if request.user.user_type != 'Recruiter' %}
+<form class="d-flex" method="GET" action="{% url 'browse_job_view' %}">
+        <input class="form-control me-2" type="text" name="search_query" placeholder="e.g. Title, Company Name, Category" aria-label="Search"/>
+        <button class="btn btn-outline-success me-2" type="submit">Search</button>
+        <a href="{% url 'browse_job_view' %}" class="btn btn-outline-danger">Clear</a>
+</form>
+{% endif %}
+
+
+{% for job in job_data %}
 <div class="card border-0 shadow-sm rounded-4 mb-4 job-card">
   <div class="card-body p-4">
     <div class="row align-items-center">
@@ -69,10 +80,12 @@
           <i class="bi bi-trash"></i>
           Delete
         </a>
-         <a href="{% url 'candidate_list_view' job.id %}"
-        class="btn btn-success rounded-pill px-4 mb-2 w-100">
-            <i class="bi bi-send-check"></i>
-           Candidate List
+        <a
+          href="{% url 'candidate_list_view' job.id %}"
+          class="btn btn-success rounded-pill px-4 mb-2 w-100"
+        >
+          <i class="bi bi-send-check"></i>
+          Candidate List
         </a>
         {% endif %}
 
@@ -82,14 +95,14 @@
         </a>
 
         {% if request.user.user_type != 'Recruiter' %}
-               <a href="{% url 'apply_job_view' job.id %}"
-        class="btn btn-success rounded-pill px-4 mb-2 w-100">
-            <i class="bi bi-send-check"></i>
-            Apply Now
+        <a
+          href="{% url 'apply_job_view' job.id %}"
+          class="btn btn-success rounded-pill px-4 mb-2 w-100"
+        >
+          <i class="bi bi-send-check"></i>
+          Apply Now
         </a>
         {% endif %}
-
-       
       </div>
     </div>
   </div>
